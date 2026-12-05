@@ -34,7 +34,7 @@ h2{font-size:17px;margin:26px 0 10px;letter-spacing:-.02em}
 .oc p{margin:0 0 9px;font-size:13.5px;color:#4b5563}
 .bar{display:flex;height:9px;border-radius:99px;overflow:hidden;background:#eee;margin-bottom:8px}
 .bar span{display:block;height:100%}
-.hl{display:grid;gap:3px;font-size:13px}
+.hl{display:grid;gap:6px;font-size:13.5px;line-height:1.5}
 .hl div{display:flex;gap:7px;align-items:flex-start}
 .hl .tg{flex:none;font-size:11px;padding:1px 7px}
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:22px}
@@ -172,6 +172,7 @@ const DAYS=[
  ['15:35','move','리무진 → 공항 → 19:00 비행기','','시즈오카역 북쪽 출구 14번 정류장에서 15:35 리무진을 타면 16:26에 공항에 도착해요(1,200엔, 예약 없이 선착순). 막차는 15:55예요. 공항 식당은 대부분 17시 전에 닫으니 밥은 시내에서 먹고 가요.',null,0,1]
  ]}
 ];
+const HL=[{"eat": "점심은 사와야카 함바그, 저녁은 오뎅 골목의 미카와야에서 먹어요.", "cafe": "오후에 허그커피에서 쉬고, 코코노츠 메론빵을 간식으로 먹어요.", "walk": "슨푸성 공원을 걷고, 밤에는 크리스마스 마켓과 불빛 거리를 구경해요."}, {"eat": "점심은 숯불 장어덮밥(스미노보), 저녁은 료칸의 코스 요리예요.", "cafe": "흔들다리 건너편 소프트아이스크림, 온천 마을 찻집의 와사비 떡을 먹어요.", "walk": "장어집 옆 개울길과 슈젠지 온천 마을, 대나무숲을 걸어요.", "view": "오전에 미시마 스카이워크 흔들다리에서 후지산을 봐요.", "onsen": "료칸의 무료 가족탕과 대욕장에 들어가고, 밤엔 야식 라멘도 먹어요."}, {"eat": "점심은 시미즈 항구의 참치 세트, 마지막 저녁은 우미보즈 이자카야예요.", "cafe": "검은깨 만주, 귤 크림 크레페, 나나야 말차 젤라토를 먹어요.", "walk": "드림플라자에서 관람차를 타요.", "view": "니혼다이라 전망대에서 후지산과 해 지는 풍경을 봐요.", "onsen": "아침에 료칸 온천을 한 번 더 해요."}, {"eat": "미야는 점심으로 유튜브 추천 VON GOSSO 조개 라멘을 먹어요.", "cafe": "부산팀은 GOOD TIMING TEA에서 아침을, 미야는 메론빵이나 젤라토를 한 번 더 먹어요.", "shop": "가족은 역에서 기념품을 사고, 미야는 PARCO 치이카와 팝업에 가요."}];
 const ORDER=['eat','cafe','walk','view','onsen','shop'];
 const $=s=>document.querySelector(s);
 const tg=k=>`<span class="tg t-${k}"><i></i>${TH[k]}</span>`;
@@ -188,7 +189,7 @@ $('#over').innerHTML=DAYS.map((D,i)=>{
  const tot=Object.values(c).reduce((a,b)=>a+b,0);
  const bar=ORDER.filter(k=>c[k]).map(k=>`<span style="width:${c[k]/tot*100}%;background:var(--${k})" title="${TH[k]}"></span>`).join('');
  const pick=k=>{const seen=new Set();return D.items.filter(it=>it[1]===k&&!/^2차|호텔 체크인 · 휴식|^호텔 조식/.test(it[2])).map(it=>it[2].replace(/^(부산팀|인천팀|마지막 밤): /,'').replace(/ \(선택\)$/,'').replace(/ \+ 짐 찾기| 기념품$/,'')).filter(x=>{const f=x.split(' ')[0];if(seen.has(f))return false;seen.add(f);return true}).slice(0,3).join(' · ')};
- const rows=ORDER.filter(k=>c[k]&&pick(k)).map(k=>`<div>${tg(k)}<span>${pick(k)}</span></div>`).join('');
+ const H=HL[i]||{};const rows=ORDER.filter(k=>H[k]||(c[k]&&pick(k))).map(k=>`<div>${tg(k)}<span>${H[k]||pick(k)}</span></div>`).join('');
  return `<div class="oc" data-i="${i}"><div class="od"><h3>${D.title}</h3><b>${D.d} ${D.date}</b></div><p>${D.mood}</p><div class="bar">${bar}</div><div class="hl">${rows}</div></div>`;
 }).join('');
 // day view
